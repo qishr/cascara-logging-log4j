@@ -4,12 +4,10 @@ plugins {
     id "io.github.qishr.cascara.publish" version "0.1.1"
 }
 
-
 repositories {
 	mavenLocal()
 	mavenCentral()
 }
-
 
 dependencies {
     implementation(platform("io.github.qishr:cascara-meta-bom:$cascara_version"))
@@ -26,7 +24,6 @@ dependencies {
 
     // Cascara
     implementation "io.github.qishr:cascara-common"
-    // implementation "io.github.qishr:cascara-common-io"
 
     // Log4j
     implementation "org.apache.logging.log4j:log4j-api:2.25.5"
@@ -34,32 +31,16 @@ dependencies {
 
 }
 
+tasks.register('buildModule') {
+    group = 'build'
+    description = 'Builds the module'
+    dependsOn(tasks.named('build'))
+}
 
 tasks.withType(JavaCompile).configureEach {
     options.release = 21
 }
 
-
-// application {
-//     mainClass.set("io.github.qishr.cascara.logging.log4j.Main")
-//     mainModule.set("cascara.logging.log4j")
-// }
-
-
 tasks.withType(Javadoc).configureEach {
     options.addStringOption('Xdoclint:-missing', '-quiet')
-}
-
-
-// jar {
-//   manifest {
-//    attributes 'Main-Class': 'io.github.qishr.cascara.logging.log4j.Main'
-//   }
-// }
-
-
-test {
-    testLogging {
-        events "started"
-    }
 }
